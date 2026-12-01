@@ -1,0 +1,26 @@
+# One-click deploy on Render (free): Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: fluently
+    runtime: node
+    plan: free
+    region: singapore          # closest Render region to Bangladesh
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server.cjs
+    healthCheckPath: /api/health
+    autoDeploy: true           # every push to GitHub updates the site
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # The link to your Google Sheet. Needed because the free host wipes its disk
+      # (the app keeps all its settings in the sheet and restores them by itself).
+      - key: APPS_SCRIPT_URL
+        sync: false            # Render asks you for the value
+      - key: SHEET_SECRET
+        sync: false
+      # Your own admin password for the very first start (otherwise the public default is used!)
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Optional: first Gemini key (you can also add keys later in Admin -> Gemini API keys)
+      - key: GEMINI_API_KEY
+        sync: false

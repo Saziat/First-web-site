@@ -1,0 +1,162 @@
+@import './theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- layout safety (from Dania) ----
+   overflow-x is clipped (not hidden) so the planner's sticky header keeps working */
+html {
+  overflow-x: hidden;
+}
+body,
+#root {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+body {
+  touch-action: manipulation;
+}
+img,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+/* Prevent automatic text zoom on iOS Safari */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+@media (min-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 0.875rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ---- Dania animations ---- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth 60 FPS Custom Animations for AI Atmosphere */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) rotate(6deg) scale(1.08);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(22px) rotate(-8deg) scale(0.92);
+  }
+}
+
+@keyframes waveRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes equalizerWave {
+  0%, 100% {
+    height: 18%;
+  }
+  50% {
+    height: 95%;
+  }
+}
+
+@keyframes particleUp {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-60px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes auraGlow {
+  0%, 100% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 20px rgba(20, 184, 166, 0.4));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.7));
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 9s ease-in-out infinite;
+}
+
+.animate-wave-ripple {
+  animation: waveRipple 3.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.animate-wave-ripple-delayed {
+  animation: waveRipple 3.5s cubic-bezier(0, 0.2, 0.8, 1) 1.25s infinite;
+}
+
+.animate-particle-1 {
+  animation: particleUp 5s ease-in-out infinite;
+}
+.animate-particle-2 {
+  animation: particleUp 7s ease-in-out 1.8s infinite;
+}
+.animate-particle-3 {
+  animation: particleUp 6s ease-in-out 3.2s infinite;
+}
+
+.animate-aura-glow {
+  animation: auraGlow 5s ease-in-out infinite;
+}
+
